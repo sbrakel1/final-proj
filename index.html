@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ZenWrestle Demo App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+ <!-- Login Screen -->
+<div id="loginScreen" class="screen">
+
+  <img src="logo.png" alt="ZenWrestle Logo" class="logo">
+
+  <p class="tagline">Bringing Zen into Battle</p>
+
+  <input type="text" id="username" placeholder="Username">
+
+  <input type="password" id="password" placeholder="Password">
+
+  <button onclick="login()">LOGIN</button>
+
+  <p id="loginMessage"></p>
+
+</div>
+
+<!-- Main Menu Screen -->
+<div id="menuScreen" class="screen hidden">
+
+  <img src="logo.png" alt="ZenWrestle Logo" class="menu-logo">
+
+  <h1>Welcome, Sarah</h1>
+  <p class="tagline">Choose an Option</p>
+
+<button class="post-stress-glow-btn"
+onclick="showStressScreen('pre')">
+  Track Stress Level (Pre)
+</button>
+
+<button class="start-session-btn"
+onclick="showScreen('sessionTypeScreen')">
+  Start Session
+</button>
+
+<button class="stress-glow-btn"
+onclick="showStressScreen('post')">
+  Track Stress Level (Post)
+</button>
+
+  <button class="chat-glow-btn" onclick="showScreen('chatScreen')">
+    Chat
+  </button>
+
+  <button class="calendar-glow-btn" onclick="showScreen('calendarScreen')">
+    Calendar
+  </button>
+
+  <button class="stats-glow-btn" onclick="showScreen('statisticsScreen')">
+    Statistics
+  </button>
+
+  <button class="settings-glow-btn" onclick="showScreen('settingsScreen')">
+    Settings
+  </button>
+
+  <button class="logout-glow-btn" onclick="logout()">
+    Log Out
+  </button>
+
+</div>
+
+<!-- Session Type Screen -->
+<div id="sessionTypeScreen" class="screen hidden">
+
+  <h1>Select Session Type</h1>
+  <p class="tagline">Choose a Session</p>
+
+<button class="music-btn"
+onclick="showScreen('musicTypeScreen')">
+Relaxing Music
+</button>
+
+<button class="breathing-btn"
+onclick="showScreen('breathingScreen')">
+Guided Breathing
+</button>
+
+<button class="visual-btn"
+onclick="showScreen('visualEmpowermentScreen')">
+Visual Empowerment
+</button>
+
+  <button onclick="showScreen('menuScreen')">Back to Menu</button>
+
+</div>
+
+<!-- Music Type Screen -->
+<div id="musicTypeScreen" class="screen hidden music-theme">
+
+  <img src="logo.png" alt="ZenWrestle Logo" class="menu-logo">
+
+  <h1>Relaxing Music</h1>
+  <p class="tagline">Choose a Sound</p>
+
+  <button class="ocean-glow-btn"
+  onclick="openMusicPlayer('Ocean Sounds', 'ocean.mp3', '◈')">
+    Ocean Sounds
+  </button>
+
+  <button class="rain-glow-btn"
+  onclick="openMusicPlayer('Rain Sounds', 'rain.mp3', '⬢')">
+    Rain Sounds
+  </button>
+
+  <button class="nature-glow-btn"
+  onclick="openMusicPlayer('Nature Sounds', 'nature.mp3', '☯')">
+    Nature Sounds
+  </button>
+
+  <button class="white-glow-btn"
+  onclick="openMusicPlayer('White Noise', 'white.mp3', '⚡')">
+    White Noise
+  </button>
+
+  <button onclick="showScreen('sessionTypeScreen')">
+    Back to Sessions
+  </button>
+
+  <button onclick="showScreen('menuScreen')">
+    Back to Menu
+  </button>
+
+</div>
+<!-- Music Player Screen -->
+<div id="musicScreen" class="screen hidden">
+
+  <img src="logo.png" alt="ZenWrestle Logo" class="menu-logo">
+
+  <div id="musicIcon" class="music-icon">🎧</div>
+
+  <h1 id="musicTitle">Relaxing Music</h1>
+
+
+  <audio id="musicPlayer" controls>
+    <source id="musicSource" src="" type="audio/mpeg">
+    Your browser does not support audio.
+  </audio>
+
+  <button onclick="showScreen('musicTypeScreen')">Back to Music Types</button>
+
+</div>
+
+<!-- Guided Breathing Screen -->
+<div id="breathingScreen" class="screen hidden breathing-theme">
+
+  <img src="logo.png" alt="ZenWrestle Logo" class="menu-logo">
+
+  <div class="music-icon">☯</div>
+
+  <h1>Guided Breathing</h1>
+
+  <audio controls>
+    <source src="meditation.mp3" type="audio/mpeg">
+    Your browser does not support audio.
+  </audio>
+
+  <button onclick="showScreen('sessionTypeScreen')">
+    Back to Sessions
+  </button>
+
+</div>
+
+<div id="visualEmpowermentScreen" class="screen hidden visual-theme">
+
+  <img src="logo.png" alt="ZenWrestle Logo" class="menu-logo">
+
+  <div class="music-icon">◈</div>
+
+  <h1>Visual Empowerment</h1>
+
+
+  <video width="85%" controls>
+    <source src="video.mp4" type="video/mp4">
+    Your browser does not support video playback.
+  </video>
+
+  <button onclick="showScreen('sessionTypeScreen')">
+    Back to Sessions
+  </button>
+
+</div>
+
+<!-- Stress Level Screen -->
+<div id="stressScreen" class="screen hidden">
+
+  <img src="logo.png" alt="ZenWrestle Logo" class="menu-logo">
+
+  <h1 id="stressTitle">Track Stress Level</h1>
+  <p class="tagline">Track your stress level now</p>
+
+  <input type="range" id="stressRange" min="1" max="10" value="1" oninput="updateStressValue()">
+
+  <p>Stress Level: <span id="stressValue">1</span></p>
+
+  <button onclick="logStress()">Log</button>
+  <button onclick="showScreen('menuScreen')">Back to Menu</button>
+
+</div>
+
+<!-- Stress Result Screen -->
+<div id="stressResultScreen" class="screen hidden">
+
+  <img src="logo.png" alt="ZenWrestle Logo" class="menu-logo">
+
+  <h1 id="stressResultMessage">Ready for a Zen Battle</h1>
+
+  <button onclick="showScreen('menuScreen')">Back to Menu</button>
+
+</div>
+
+<!-- Chat Coming Soon Screen -->
+<div id="chatScreen" class="screen hidden">
+
+  <img src="logo.png" alt="ZenWrestle Logo" class="menu-logo">
+
+  <h1>Chatbot Feature Coming Soon</h1>
+
+  <button onclick="showScreen('menuScreen')">Back to Menu</button>
+
+</div>
+
+<!-- Calendar Coming Soon Screen -->
+<div id="calendarScreen" class="screen hidden">
+
+  <img src="logo.png" alt="ZenWrestle Logo" class="menu-logo">
+
+  <h1>Calendar Feature Coming Soon</h1>
+
+  <button onclick="showScreen('menuScreen')">Back to Menu</button>
+
+</div>
+
+<!-- Statistics Menu Screen -->
+<div id="statisticsScreen" class="screen hidden">
+
+  <img src="logo.png" alt="ZenWrestle Logo" class="menu-logo">
+
+  <h1>Statistics</h1>
+  <p class="tagline">Review and Rate App Results</p>
+
+<button class="stress-results-btn"
+onclick="showScreen('stressResultsScreen')">
+    Session Stress Results
+</button>
+
+  <button onclick="showScreen('rateChatbotScreen')">
+    Rate Chatbot
+  </button>
+
+  <button onclick="showScreen('rateCalendarScreen')">
+    Rate Calendar
+  </button>
+
+  <button onclick="showScreen('menuScreen')">Back to Menu</button>
+
+</div>
+
+<div id="stressResultsScreen" class="screen hidden">
+
+  <img src="logo.png" alt="ZenWrestle Logo" class="menu-logo">
+
+  <h1>Session Stress Results</h1>
+  <p class="tagline">Average Self-Reported Stress Reduction</p>
+
+  <button class="stat-button" onclick="showBreakdown('Past Day', '18%', '12%', '21%', '16%')">
+    Past Day<br>
+    <span>18% Average Stress Reduced</span>
+  </button>
+
+  <button class="stat-button" onclick="showBreakdown('Past Week', '28%', '22%', '31%', '25%')">
+    Past Week<br>
+    <span>28% Average Stress Reduced</span>
+  </button>
+
+  <button class="stat-button" onclick="showBreakdown('Past Year', '41%', '35%', '44%', '39%')">
+    Past Year<br>
+    <span>41% Average Stress Reduced</span>
+  </button>
+
+  <p class="small-note">
+    Calculated as: Pre Session Stress Level minus Post Session Stress Level.
+  </p>
+
+  <button onclick="showScreen('statisticsScreen')">Back to Statistics</button>
+
+</div>
+
+<!-- Stress Breakdown Screen -->
+<div id="stressBreakdownScreen" class="screen hidden">
+
+  <img src="logo.png" alt="ZenWrestle Logo" class="menu-logo">
+
+  <h1 id="breakdownTitle">Stress Reduction Breakdown</h1>
+  <p class="tagline">Performance by session type</p>
+
+  <div class="breakdown-card">
+    <p>Relaxing Music</p>
+    <h2 id="musicBreakdown">22%</h2>
+  </div>
+
+  <div class="breakdown-card">
+    <p>Guided Breathing</p>
+    <h2 id="breathingBreakdown">31%</h2>
+  </div>
+
+  <div class="breakdown-card">
+    <p>Visual Empowerment</p>
+    <h2 id="visualBreakdown">25%</h2>
+  </div>
+
+
+  <button onclick="showScreen('stressResultsScreen')">Back to Stress Results</button>
+
+</div>
+
+<!-- Rate Chatbot Screen -->
+<div id="rateChatbotScreen" class="screen hidden">
+
+  <img src="logo.png" alt="ZenWrestle Logo" class="menu-logo">
+
+  <h1>Rate Chatbot</h1>
+
+  <p class="tagline">
+    These results will be sent back to the app developer to improve user experience.
+  </p>
+
+  <input type="range" min="1" max="10" value="1">
+
+  <p class="small-note">Rating scale: 1 to 10</p>
+
+  <button onclick="showScreen('statisticsScreen')">Submit Rating</button>
+
+</div>
+
+<!-- Rate Calendar Results Screen -->
+<div id="rateCalendarScreen" class="screen hidden">
+
+  <img src="logo.png" alt="ZenWrestle Logo" class="menu-logo">
+
+  <h1>Rate Calendar</h1>
+
+  <p class="tagline">
+    These results will be sent back to the app developer to improve user experience.
+  </p>
+
+  <input type="range" min="1" max="10" value="1">
+
+  <p class="small-note">Rating scale: 1 to 10</p>
+
+  <button onclick="showScreen('statisticsScreen')">Submit Rating</button>
+
+</div>
+
+<!-- Settings Screen -->
+<div id="settingsScreen" class="screen hidden">
+
+  <img src="logo.png" alt="ZenWrestle Logo" class="menu-logo">
+
+  <h1>Settings</h1>
+  <p class="tagline">Choose a Setting</p>
+
+  <button>Account Settings</button>
+  <button>Date/Time Zone Settings</button>
+  <button>Calendar Settings</button>
+  <button>Music Settings</button>
+
+  <button onclick="showScreen('menuScreen')">Back to Menu</button>
+
+</div>
+
+<!-- Simple Placeholder Screens -->
+<div id="createAccountScreen" class="screen hidden">
+  <h1>Create Account</h1>
+  <p class="tagline">Demo screen only</p>
+  <button onclick="showScreen('menuScreen')">Back to Menu</button>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
